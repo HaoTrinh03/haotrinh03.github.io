@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Vision &amp; Perceptive AI | Trinh The Hao</title>
+<meta name="description" content="Trinh The Hao’s computer vision coursework and mobile robot perception project at Vietnamese-German University.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('cv-theme')||'dark'}catch{}</script>
+<!-- COURSE SETTINGS: edit your links and dates here, then commit to main. -->
+<script>
+// This is the only file needed for routine course link updates.
+// Use null for work that has not been published yet. Absolute https:// URLs work across repositories.
+const course = {
+  name: "Trinh The Hao",
+  id: "21026013",
+  university: "Vietnamese-German University",
+  github: "https://github.com/HaoTrinh03",
+  cohort: "MCS 2026",
+  project: {
+    title: "SIFT vs. ORB under motion blur",
+    summary: "Our proposed study compares how reliably SIFT and ORB match visual features as a mobile robot’s camera moves.",
+    stage: "G1 · Proposal draft",
+    links: {results: "https://trung2204.github.io/cvpai-group-project/", pdf: null, code: "https://github.com/Trung2204/cvpai-group-project", video: null}
+  },
+  members: [
+    {name:"Trinh The Hao", url:"https://github.com/HaoTrinh03"},
+    {name:"Hiếu", url:""},
+    {name:"Trung Doan", url:"https://github.com/Trung2204"},
+    {name:"Dũng", url:""}
+  ],
+  milestones: [
+    ["G1","2026-12-24","Research proposal"],
+    ["G2","2027-01-14","Literature review"],
+    ["G3","2027-01-21","Experimental design"],
+    ["G4","2027-02-17","Preliminary results"],
+    ["G5","2027-03-02","Final submission"],
+    ["G6","2027-03-03","Presentation and individual defence","2027-03-04"]
+  ],
+  assignments: [
+    {id:"I1", title:"Image classification", date:"2027-01-07",
+      summary:"Compare a linear classifier, MLP, CNN and Vision Transformer trained from scratch in PyTorch.",
+      plan:["Choose MNIST, Fashion-MNIST or CIFAR-10 and keep the same split for all four models.","Compare accuracy, precision, recall and F1 scores. Use confusion matrices to inspect common errors."],
+      links:{results:null,pdf:null,code:null,video:null}},
+    {id:"I2", title:"Detection & segmentation", date:"2027-01-28",
+      summary:"Measure how occlusion changes object detection and segmentation in synthetic scenes.",
+      plan:["Generate multi-object images at 160 × 160 or 240 × 240 pixels. Vary rotation, translation, scale and overlap.","Compare three YOLO models and RF-DETR with mAP at 0.50 and 0.50–0.95. Evaluate U-Net and UNETR++ with IoU, mean IoU and Dice."],
+      links:{results:null,pdf:null,code:null,video:null}},
+    {id:"I3", title:"Action recognition", date:"2027-02-18",
+      summary:"Recognize actions from skeleton sequences and test a sliding window on a live video stream.",
+      plan:["Use a pretrained pose estimator to extract fixed-length, normalized sequences for at least five actions.","Compare an MLP, temporal CNN, LSTM or GRU, and Transformer encoder. Report parameter counts and inference latency."],
+      links:{results:null,pdf:null,code:null,video:null}},
+    {id:"I4", title:"Stereo & 3D reconstruction", date:"2027-02-25",
+      summary:"Recover depth from stereo images and visualize the scene as a colored 3D point cloud.",
+      plan:["Use rectified Middlebury or KITTI pairs to compare block matching and semi-global block matching.","Measure disparity error and runtime. Export a colored point cloud to the repository in PLY or PCD format."],
+      links:{results:null,pdf:null,code:null,video:null}}
+  ]
+};
+</script>
+<!-- End of course settings -->
+<script defer src="ui.js"></script>
+<script defer src="assets/bunny.js"></script><script defer src="scan.js"></script>
+</head>
+<body id="overview">
+<a class="skip" href="#main">Skip to content</a>
+<header></header>
+<main id="main">
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="intro">
+<div class="eyebrow"><i></i><span id="cohort"></span><b>/</b>Course Portfolio</div>
+<h1>Computer Vision<br><span>&amp; Perceptive AI</span></h1>
+<div class="meta"><span data-ico="grad"></span><span id="university"></span><span id="student"></span></div>
+<div class="actions"><a class="btn fill" href="#group"><span data-ico="layers"></span><span><span class="verbose">Explore </span>coursework</span></a><button class="btn" data-schedule="All"><span data-ico="calendar"></span><span><span class="verbose">Course </span>schedule</span></button></div>
+</div>
+<div class="viewer">
+<div class="bbox" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<canvas tabindex="0" role="img" aria-label="Interactive 3D Stanford Bunny. Drag or use the arrow keys to rotate. Home resets the view." id="scan"></canvas>
+<button type="button" id="mode" aria-pressed="false" title="Switch between points and wireframe"><i data-ico="cube"></i><span>Point cloud</span></button>
+<div class="drag"><span data-ico="orbit"></span>Drag to rotate</div>
+<button type="button" id="reset" class="iconbtn" title="Reset orientation" aria-label="Reset orientation"><span data-ico="reset"></span></button>
+</div>
+</div>
+</section>
+<section id="group" class="wrap coursework">
+<div class="section-heading"><h2><span data-ico="users"></span>Group Project</h2><button data-schedule="Group" class="plain"><span data-ico="timeline"></span>Project milestones</button></div>
+<article class="feature">
+<a class="photo" id="cover" href="https://trung2204.github.io/cvpai-group-project/" aria-label="Open group project">
+<img src="assets/street.webp" alt="Illustration of an urban street with motion blur at blue hour">
+<svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="features"></svg>
+</a>
+<div id="group-info"></div>
+</article>
+</section>
+<section class="wrap coursework" id="individual">
+<div class="section-heading"><h2><span data-ico="layers"></span>Individual Assignments</h2>
+<div class="switch" role="group" aria-label="Assignment layout"><button aria-label="Grid view" title="Grid view" data-view="grid" aria-pressed="true"><i data-ico="grid"></i></button><button aria-label="List view" title="List view" data-view="list" aria-pressed="false"><i data-ico="list"></i></button></div></div>
+<div id="items"></div>
+</section>
+</main>
+<footer></footer>
+<dialog aria-labelledby="dialog-title"><div class="panel"></div></dialog>
+</body></html>
