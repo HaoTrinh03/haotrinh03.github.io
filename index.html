@@ -1,15 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer Vision &amp; Perceptive AI | Trinh The Hao</title>
-<meta name="description" content="Trinh The Hao’s computer vision coursework and mobile robot perception project at Vietnamese-German University.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('cv-theme')||'dark'}catch{}</script>
-<!-- COURSE SETTINGS: edit your links and dates here, then commit to main. -->
+<!-- COURSE SETTINGS: replace null with the published URL in quotes. -->
 <script>
-// This is the only file needed for routine course link updates.
-// Use null for work that has not been published yet. Absolute https:// URLs work across repositories.
 const course = {
   name: "Trinh The Hao",
   id: "21026013",
@@ -19,7 +15,7 @@ const course = {
   project: {
     title: "SIFT vs. ORB under motion blur",
     summary: "Our proposed study compares how reliably SIFT and ORB match visual features as a mobile robot’s camera moves.",
-    stage: "G1 · Proposal draft",
+    date: "2027-03-02",
     links: {results: "https://trung2204.github.io/cvpai-group-project/", pdf: null, code: "https://github.com/Trung2204/cvpai-group-project", video: null}
   },
   members: [
@@ -28,75 +24,74 @@ const course = {
     {name:"Trung Doan", url:"https://github.com/Trung2204"},
     {name:"Dũng", url:""}
   ],
-  milestones: [
-    ["G1","2026-12-24","Research proposal"],
-    ["G2","2027-01-14","Literature review"],
-    ["G3","2027-01-21","Experimental design"],
-    ["G4","2027-02-17","Preliminary results"],
-    ["G5","2027-03-02","Final submission"],
-    ["G6","2027-03-03","Presentation and individual defence","2027-03-04"]
-  ],
   assignments: [
     {id:"I1", title:"Image classification", date:"2027-01-07",
       summary:"Compare a linear classifier, MLP, CNN and Vision Transformer trained from scratch in PyTorch.",
-      plan:["Choose MNIST, Fashion-MNIST or CIFAR-10 and keep the same split for all four models.","Compare accuracy, precision, recall and F1 scores. Use confusion matrices to inspect common errors."],
       links:{results:null,pdf:null,code:null,video:null}},
     {id:"I2", title:"Detection & segmentation", date:"2027-01-28",
       summary:"Measure how occlusion changes object detection and segmentation in synthetic scenes.",
-      plan:["Generate multi-object images at 160 × 160 or 240 × 240 pixels. Vary rotation, translation, scale and overlap.","Compare three YOLO models and RF-DETR with mAP at 0.50 and 0.50–0.95. Evaluate U-Net and UNETR++ with IoU, mean IoU and Dice."],
       links:{results:null,pdf:null,code:null,video:null}},
     {id:"I3", title:"Action recognition", date:"2027-02-18",
       summary:"Recognize actions from skeleton sequences and test a sliding window on a live video stream.",
-      plan:["Use a pretrained pose estimator to extract fixed-length, normalized sequences for at least five actions.","Compare an MLP, temporal CNN, LSTM or GRU, and Transformer encoder. Report parameter counts and inference latency."],
       links:{results:null,pdf:null,code:null,video:null}},
     {id:"I4", title:"Stereo & 3D reconstruction", date:"2027-02-25",
       summary:"Recover depth from stereo images and visualize the scene as a colored 3D point cloud.",
-      plan:["Use rectified Middlebury or KITTI pairs to compare block matching and semi-global block matching.","Measure disparity error and runtime. Export a colored point cloud to the repository in PLY or PCD format."],
       links:{results:null,pdf:null,code:null,video:null}}
   ]
 };
 </script>
-<!-- End of course settings -->
-<script defer src="ui.js"></script>
-<script defer src="assets/bunny.js"></script><script defer src="scan.js"></script>
+<style>
+@font-face{font-family:Manrope;src:url(assets/manrope-latin-wght-normal.woff2);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+body{color:#192937;background:white;color-scheme:light;font:500 1rem/1.6 Manrope,system-ui,sans-serif;margin:auto;width:min(92%,960px);padding:48px 0}
+header{border-bottom:1px solid #dce4e6;padding-bottom:30px}
+.row,.links{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.row{justify-content:space-between}
+small,.num{font-size:.83rem;font-weight:800;letter-spacing:.08em;color:#0a7163}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.05em;line-height:1.15;margin:14px 0}
+h2{font-size:1.45rem;letter-spacing:-.035em;margin:34px 0 14px}
+h3{font-size:1.14rem;letter-spacing:-.02em}
+p,time,footer{color:#51616d}
+p{margin:6px 0 12px}
+header p{margin:0}
+strong{color:#192937}
+a{color:#076b60;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+a:hover{color:#13397b}
+article{border-top:1px solid #dce4e6;padding:20px 0}
+#team{background:#f1f9f7;border:1px solid #d0e8e1;padding:22px 24px;border-radius:12px}
+#team h3{font-size:1.35rem}
+.num{margin-right:14px}
+time,.links,footer,header a,.members{font-size:.91rem}
+.links span{color:#697580}
+footer{padding-top:16px;border-top:1px solid #dce4e6}
+@media(max-width:600px){body{width:90%;padding:25px 0}#team{padding:16px}.links{gap:12px;font-size:.86rem}.row{gap:4px 15px}h2{margin-top:26px}header p strong{display:block}header p b{display:none}}
+</style>
 </head>
-<body id="overview">
-<a class="skip" href="#main">Skip to content</a>
-<header></header>
-<main id="main">
-<section class="hero">
-<div class="wrap hero-grid">
-<div class="intro">
-<div class="eyebrow"><i></i><span id="cohort"></span><b>/</b>Course Portfolio</div>
-<h1>Computer Vision<br><span>&amp; Perceptive AI</span></h1>
-<div class="meta"><span data-ico="grad"></span><span id="university"></span><span id="student"></span></div>
-<div class="actions"><a class="btn fill" href="#group"><span data-ico="layers"></span><span><span class="verbose">Explore </span>coursework</span></a><button class="btn" data-schedule="All"><span data-ico="calendar"></span><span><span class="verbose">Course </span>schedule</span></button></div>
-</div>
-<div class="viewer">
-<div class="bbox" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<canvas tabindex="0" role="img" aria-label="Interactive 3D Stanford Bunny. Drag or use the arrow keys to rotate. Home resets the view." id="scan"></canvas>
-<button type="button" id="mode" aria-pressed="false" title="Switch between points and wireframe"><i data-ico="cube"></i><span>Point cloud</span></button>
-<div class="drag"><span data-ico="orbit"></span>Drag to rotate</div>
-<button type="button" id="reset" class="iconbtn" title="Reset orientation" aria-label="Reset orientation"><span data-ico="reset"></span></button>
-</div>
-</div>
-</section>
-<section id="group" class="wrap coursework">
-<div class="section-heading"><h2><span data-ico="users"></span>Group Project</h2><button data-schedule="Group" class="plain"><span data-ico="timeline"></span>Project milestones</button></div>
-<article class="feature">
-<a class="photo" id="cover" href="https://trung2204.github.io/cvpai-group-project/" aria-label="Open group project">
-<img src="assets/street.webp" alt="Illustration of an urban street with motion blur at blue hour">
-<svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="features"></svg>
-</a>
-<div id="group-info"></div>
-</article>
-</section>
-<section class="wrap coursework" id="individual">
-<div class="section-heading"><h2><span data-ico="layers"></span>Individual Assignments</h2>
-<div class="switch" role="group" aria-label="Assignment layout"><button aria-label="Grid view" title="Grid view" data-view="grid" aria-pressed="true"><i data-ico="grid"></i></button><button aria-label="List view" title="List view" data-view="list" aria-pressed="false"><i data-ico="list"></i></button></div></div>
-<div id="items"></div>
-</section>
+<body>
+<header>
+<div class="row"><small>MCS 2026 · VGU</small><a id="profile">GitHub profile</a></div>
+<h1>Computer Vision &amp; Perceptive AI</h1>
+<p id="student"></p>
+</header>
+<main>
+<section id="group"><h2>Group Project</h2><article id="team"></article></section>
+<section id="individual"><h2>Individual Assignments</h2><div id="work"></div></section>
 </main>
-<footer></footer>
-<dialog aria-labelledby="dialog-title"><div class="panel"></div></dialog>
+<footer>Gray labels indicate pending submissions. · AI disclosure: ChatGPT assisted with the page and proposal draft.</footer>
+<script>
+const byId=id=>document.getElementById(id);
+byId('profile').href=course.github;
+byId('student').innerHTML='<strong>'+course.name+' · Student ID '+course.id+'</strong><b> · </b>'+course.university;
+const link=(label,url)=>url?'<a href="'+url+'">'+label+'</a>':'<span title="Pending">'+label+'</span>';
+function item(x,group=false){
+ const due=new Date(x.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+ const title=group?link(x.title,x.links.results):'<span class="num">'+x.id+'</span>'+x.title;
+ const members=group?'<p class="members">Team · '+course.members.map(m=>m.url?link(m.name,m.url):m.name).join(' · ')+'</p>':'';
+ const links=Object.entries({results:'Results',pdf:'PDF Report',code:'Code',video:'Video'}).map(([key,label])=>link(label,x.links[key])).join('');
+ return '<div class="row"><h3>'+title+'</h3><time>'+(group?'Final due ':'Due ')+due+'</time></div><p>'+x.summary+'</p>'+members+'<div class="links">'+links+'</div>';
+}
+byId('team').innerHTML=item(course.project,true);
+byId('work').innerHTML=course.assignments.map(x=>'<article>'+item(x)+'</article>').join('');
+</script>
 </body></html>
